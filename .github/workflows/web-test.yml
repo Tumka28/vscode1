@@ -1,0 +1,39 @@
+name: Web Platform Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  web-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Compile
+      run: npm run compile
+
+    - name: Start web server
+      run: |
+        npm run open-in-browser &
+        sleep 10
+
+    - name: Check if server is running
+      run: |
+        curl --fail http://localhost:3000 || exit 1
+
+    - name: Stop web server
+      run: pkill -f "vscode-test-web"

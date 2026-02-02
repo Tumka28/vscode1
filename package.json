@@ -1,0 +1,196 @@
+{
+  "name": "vscode-multi-agent-chat",
+  "displayName": "Multi-Agent Chat",
+  "description": "AI chat with Ollama, open source models, and multi-agent system. Supports web platform.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "author": {
+    "name": "Your Name"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/vscode-multi-agent-chat"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/vscode-multi-agent-chat/issues"
+  },
+  "homepage": "https://github.com/yourusername/vscode-multi-agent-chat#readme",
+  "keywords": [
+    "ai",
+    "ollama",
+    "chat",
+    "multi-agent",
+    "coding-assistant",
+    "openai",
+    "llm",
+    "local-ai",
+    "web"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "browser": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "multiAgent.openChat",
+        "title": "Multi-Agent: Open Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "multiAgent.selectModel",
+        "title": "Multi-Agent: Select Model"
+      },
+      {
+        "command": "multiAgent.selectAgent",
+        "title": "Multi-Agent: Select Agent"
+      },
+      {
+        "command": "multiAgent.pullOllamaModel",
+        "title": "Multi-Agent: Pull Ollama Model"
+      },
+      {
+        "command": "multiAgent.listModels",
+        "title": "Multi-Agent: List Available Models"
+      },
+      {
+        "command": "multiAgent.configureProviders",
+        "title": "Multi-Agent: Configure Providers"
+      },
+      {
+        "command": "multiAgent.clearHistory",
+        "title": "Multi-Agent: Clear Chat History"
+      },
+      {
+        "command": "multiAgent.connectToMongoDB",
+        "title": "Multi-Agent: Connect to MongoDB"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multi-agent",
+          "title": "Multi-Agent Chat",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "views": {
+      "multi-agent": [
+        {
+          "type": "webview",
+          "id": "multiAgent.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Multi-Agent Chat",
+      "properties": {
+        "multiAgent.ollama.baseURL": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API base URL"
+        },
+        "multiAgent.ollama.defaultModel": {
+          "type": "string",
+          "default": "llama3.2",
+          "description": "Default Ollama model"
+        },
+        "multiAgent.openai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key"
+        },
+        "multiAgent.openai.baseURL": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "OpenAI compatible API base URL"
+        },
+        "multiAgent.anthropic.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API Key"
+        },
+        "multiAgent.mongodb.uri": {
+          "type": "string",
+          "default": "",
+          "description": "MongoDB connection URI"
+        },
+        "multiAgent.mongodb.database": {
+          "type": "string",
+          "default": "multiagent",
+          "description": "MongoDB database name"
+        },
+        "multiAgent.mongodb.collection": {
+          "type": "string",
+          "default": "chats",
+          "description": "MongoDB collection name for chat history"
+        },
+        "multiAgent.agents.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable multi-agent system"
+        },
+        "multiAgent.agents.autoRoute": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically route tasks to appropriate agents"
+        },
+        "multiAgent.chat.streaming": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable streaming responses"
+        },
+        "multiAgent.chat.contextLines": {
+          "type": "number",
+          "default": 100,
+          "description": "Number of context lines to include from active file"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "test": "node ./out/test/runTest.js",
+    "open-in-browser": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=. .",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "clean": "rimraf out"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/test-web": "^0.0.79",
+    "@vscode/vsce": "^2.32.0",
+    "eslint": "^8.54.0",
+    "rimraf": "^5.0.10",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@vscode/webview-ui-toolkit": "^1.4.0",
+    "marked": "^11.1.0"
+  }
+}

@@ -1,0 +1,41 @@
+==============================================================================
+Multi-Agent Chat for VS Code - Installation
+==============================================================================
+
+Thank you for installing Multi-Agent Chat!
+
+This installer will:
+  1. Install the VS Code extension automatically
+  2. Copy documentation files
+  3. Help you set up your AI provider
+
+REQUIREMENTS:
+  - Visual Studio Code 1.85.0 or higher
+  - Node.js 18+ (for Ollama) OR OpenAI API key
+
+FEATURES:
+  ✓ 6 Specialized AI Agents (Coder, Debugger, Reviewer, Tester, etc.)
+  ✓ Auto-routing to appropriate agent
+  ✓ Streaming responses
+  ✓ 100% local with Ollama (private, no API needed)
+  ✓ OpenAI support (GPT-4, GPT-3.5)
+  ✓ Web platform compatible (vscode.dev, Codespaces)
+
+POST-INSTALLATION:
+  1. Choose your AI provider (Ollama recommended for privacy)
+  2. If using Ollama:
+     - Install Ollama from https://ollama.ai
+     - Run: ollama pull llama3.2
+  3. If using OpenAI:
+     - Get API key from https://platform.openai.com
+     - Configure in VS Code Settings
+
+GETTING STARTED:
+  1. Open VS Code
+  2. Click robot icon (🤖) in Activity Bar
+  3. Type your message
+  4. Get AI-powered assistance!
+
+For detailed instructions, see README.md after installation.
+
+==============================================================================

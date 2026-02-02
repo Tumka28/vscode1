@@ -1,0 +1,54 @@
+# VS Code extension ignore file
+# Files to exclude from the extension package
+
+# Source files
+src/**
+tsconfig.json
+.eslintrc.json
+
+# Build artifacts
+**/*.map
+*.vsix
+
+# Dependencies
+node_modules/**
+.vscode-test/**
+.vscode-test-web/**
+
+# Git
+.git/**
+.gitignore
+.gitattributes
+
+# Development files
+.vscode/**
+!.vscode/launch.json
+!.vscode/tasks.json
+.editorconfig
+
+# Documentation (include only essential ones)
+.github/**
+*.md
+!README.md
+!CHANGELOG.md
+!LICENSE
+
+# Tests
+**/*.test.ts
+**/*.spec.ts
+test/**
+out/test/**
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.npmrc
+.env
+.env.*
+
+# Multi-agent specific
+.multi-agent/**
+START.bat
+START.ps1
